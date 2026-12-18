@@ -24,11 +24,14 @@
       "executor": "@nx/js:prune-lockfile",
       "outputs": [
         "{workspaceRoot}/dist/apps/backend/package.json",
-        "{workspaceRoot}/dist/apps/backend/bun.lock"
+        "{workspaceRoot}/dist/apps/backend/bun.lock",
+        "{workspaceRoot}/dist/apps/backend/patches",
+        "{workspaceRoot}/dist/apps/backend/local_path_modules"
       ],
       "options": {
         "buildTarget": "build"
-      }
+      },
+      "inputs": ["default", "^default", "{workspaceRoot}/package.json"]
     },
     "copy-workspace-modules": {
       "dependsOn": ["build"],
@@ -63,7 +66,11 @@
     },
     "test": {
       "options": {
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
       }
     }
   }

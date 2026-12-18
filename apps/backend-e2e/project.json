@@ -30,6 +30,14 @@
         "command": "bunx jest --config apps/backend-e2e/jest.database.config.cts --runInBand",
         "forwardAllArgs": true
       }
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
     }
   }
 }
