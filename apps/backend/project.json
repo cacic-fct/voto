@@ -65,6 +65,7 @@
       }
     },
     "test": {
+      "inputs": ["...", "{workspaceRoot}/docker/keycloak/cacic-sso-realm.json"],
       "options": {
         "passWithNoTests": true,
         "env": {

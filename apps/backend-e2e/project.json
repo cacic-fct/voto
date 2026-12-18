@@ -12,11 +12,22 @@
         "{workspaceRoot}/coverage/backend-e2e"
       ],
       "options": {
-        "passWithNoTests": true
+        "passWithNoTests": true,
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
       }
     },
     "e2e-keycloak": {
       "executor": "nx:run-commands",
+      "inputs": [
+        "default",
+        "^production",
+        "{workspaceRoot}/tools/run-backend-keycloak-e2e.mjs",
+        "{workspaceRoot}/docker/docker-compose.keycloak.test.yml",
+        "{workspaceRoot}/docker/keycloak/**/*"
+      ],
       "outputs": ["{workspaceRoot}/coverage/backend-e2e"],
       "options": {
         "command": "node tools/run-backend-keycloak-e2e.mjs",
@@ -28,13 +39,8 @@
       "outputs": ["{workspaceRoot}/coverage/backend-database-integration"],
       "options": {
         "command": "bunx jest --config apps/backend-e2e/jest.database.config.cts --runInBand",
-        "forwardAllArgs": true
-      }
-    },
-    "test": {
-      "options": {
+        "forwardAllArgs": true,
         "env": {
-          "...": true,
           "NODE_OPTIONS": "--experimental-vm-modules"
         }
       }
