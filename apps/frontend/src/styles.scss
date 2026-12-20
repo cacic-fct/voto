@@ -221,7 +221,11 @@ body {
   align-items: start;
 }
 
-@media (max-width: 720px) {
+.admin-layout :is(.availability-section, .description-media) {
+  container-type: inline-size;
+}
+
+@container (max-width: 34rem) {
   .availability-row {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -267,10 +271,15 @@ body {
   --description-preview-width: 18rem;
 }
 
-@media (max-width: 720px) {
-  .admin-layout .image-editor-row,
+@container (max-width: 48rem) {
+  .admin-layout .image-editor-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 34rem) {
   .admin-layout .image-editor-fields {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

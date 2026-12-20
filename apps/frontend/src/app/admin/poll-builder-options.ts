@@ -37,7 +37,7 @@ export const ELEMENT_TYPE_OPTIONS: ElementTypeOption[] = [
   {
     type: 'selectionDropdown',
     label: 'Lista suspensa',
-    icon: 'arrow_drop_down_circle',
+    icon: 'arrow_drop_down',
   },
   {
     type: 'singleSelectionGrid',

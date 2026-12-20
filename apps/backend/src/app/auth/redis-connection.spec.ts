@@ -78,7 +78,7 @@ describe('closeRedisConnection', () => {
       status: 'ready',
       quit: jest.fn().mockResolvedValue('OK'),
       disconnect: jest.fn(),
-    };
+    } satisfies Parameters<typeof closeRedisConnection>[0];
 
     await closeRedisConnection(redis, 10);
 
@@ -92,7 +92,7 @@ describe('closeRedisConnection', () => {
       status: 'ready',
       quit: jest.fn().mockReturnValue(new Promise<string>(() => undefined)),
       disconnect: jest.fn(),
-    };
+    } satisfies Parameters<typeof closeRedisConnection>[0];
     const closing = closeRedisConnection(redis, 10);
     await jest.advanceTimersByTimeAsync(10);
     await closing;

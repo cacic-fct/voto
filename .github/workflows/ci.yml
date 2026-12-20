@@ -54,9 +54,6 @@ jobs:
           rm -f ~/.npmrc
           rm -f ~/.bunfig.toml
 
-      - name: Generate Prisma client
-        run: bunx prisma generate --schema apps/backend/prisma/schema.prisma
-
       - name: Derive Nx SHAs
         uses: nrwl/nx-set-shas@v5
 
@@ -68,6 +65,9 @@ jobs:
 
       - name: Build deployable apps
         run: bunx nx run-many -t build -p frontend,backend --configuration=production --parallel=2
+
+      - name: Build Storybook
+        run: bunx nx run frontend:build-storybook:ci
 
       - name: Collect coverage reports
         id: coverage
@@ -167,7 +167,7 @@ jobs:
           rm -f ~/.bunfig.toml
 
       - name: Generate Prisma client
-        run: bunx prisma generate --schema apps/backend/prisma/schema.prisma
+        run: bunx nx run backend:generate-prisma
 
       - name: Apply database migrations
         run: bunx prisma migrate deploy --config apps/backend/prisma.config.ts
@@ -364,9 +364,6 @@ jobs:
           name: untrusted-pr-node-modules
           path: .
 
-      - name: Generate Prisma client
-        run: bunx prisma generate --schema apps/backend/prisma/schema.prisma
-
       - name: Derive Nx SHAs
         uses: nrwl/nx-set-shas@v5
 
@@ -378,6 +375,9 @@ jobs:
 
       - name: Build deployable apps
         run: bunx nx run-many -t build -p frontend,backend --configuration=production --parallel=2
+
+      - name: Build Storybook
+        run: bunx nx run frontend:build-storybook:ci
 
   untrusted-pr-backend-e2e:
     name: Untrusted PR backend E2E
@@ -443,7 +443,7 @@ jobs:
           path: .
 
       - name: Generate Prisma client
-        run: bunx prisma generate --schema apps/backend/prisma/schema.prisma
+        run: bunx nx run backend:generate-prisma
 
       - name: Apply database migrations
         run: bunx prisma migrate deploy --config apps/backend/prisma.config.ts

@@ -6,7 +6,7 @@
         <p>Gerencie votações, elegibilidade e publicação.</p>
       </div>
       @if (!isReadOnlyAdmin()) {
-        <button mat-stroked-button type="button" (click)="newPoll()">
+        <button mat-button type="button" (click)="newPoll()">
           <mat-icon>add</mat-icon>
           Nova
         </button>
@@ -207,8 +207,8 @@
                 </div>
 
                 <div class="field-grid schedule-grid">
-                  <mat-form-field appearance="outline">
-                    <mat-label>Visível a partir de — data</mat-label>
+                  <mat-form-field appearance="outline" floatLabel="always">
+                    <mat-label>Publicação — data</mat-label>
                     <input
                       matInput
                       [matDatepicker]="visibleFromDatePicker"
@@ -230,8 +230,8 @@
                     >
                   </mat-form-field>
 
-                  <mat-form-field appearance="outline">
-                    <mat-label>Visível a partir de — horário</mat-label>
+                  <mat-form-field appearance="outline" floatLabel="always">
+                    <mat-label>Publicação — horário</mat-label>
                     <input
                       matInput
                       type="time"
@@ -244,8 +244,8 @@
                     />
                   </mat-form-field>
 
-                  <mat-form-field appearance="outline">
-                    <mat-label>Aberta para votar a partir de — data</mat-label>
+                  <mat-form-field appearance="outline" floatLabel="always">
+                    <mat-label>Início da votação — data</mat-label>
                     <input
                       matInput
                       [matDatepicker]="votingStartsAtDatePicker"
@@ -265,10 +265,8 @@
                     <mat-datepicker #votingStartsAtDatePicker />
                   </mat-form-field>
 
-                  <mat-form-field appearance="outline">
-                    <mat-label
-                      >Aberta para votar a partir de — horário</mat-label
-                    >
+                  <mat-form-field appearance="outline" floatLabel="always">
+                    <mat-label>Início da votação — horário</mat-label>
                     <input
                       matInput
                       type="time"
@@ -281,8 +279,8 @@
                     />
                   </mat-form-field>
 
-                  <mat-form-field appearance="outline">
-                    <mat-label>Aberta para votar até — data</mat-label>
+                  <mat-form-field appearance="outline" floatLabel="always">
+                    <mat-label>Fim da votação — data</mat-label>
                     <input
                       matInput
                       [matDatepicker]="votingEndsAtDatePicker"
@@ -302,8 +300,8 @@
                     <mat-datepicker #votingEndsAtDatePicker />
                   </mat-form-field>
 
-                  <mat-form-field appearance="outline">
-                    <mat-label>Aberta para votar até — horário</mat-label>
+                  <mat-form-field appearance="outline" floatLabel="always">
+                    <mat-label>Fim da votação — horário</mat-label>
                     <input
                       matInput
                       type="time"
@@ -392,7 +390,7 @@
                     "
                   />
                   <button
-                    mat-stroked-button
+                    mat-button
                     type="button"
                     [disabled]="saving() || isUploadingImage('poll')"
                     (click)="pollImageInput.click()"

@@ -5,7 +5,10 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import {
+  MAT_FORM_FIELD_DEFAULT_OPTIONS,
+  MatFormFieldModule,
+} from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -47,7 +50,13 @@ import { PollBuilderDraftService } from './poll-builder-draft.service';
     CacicElectionSlateFormComponent,
     PollDescriptionContentComponent,
   ],
-  providers: [PollBuilderDraftService],
+  providers: [
+    PollBuilderDraftService,
+    {
+      provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,
+      useValue: { subscriptSizing: 'dynamic' },
+    },
+  ],
   templateUrl: './admin-poll-builder-page.component.html',
   styleUrl: './admin-poll-builder-page.component.scss',
 })

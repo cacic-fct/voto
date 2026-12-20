@@ -72,37 +72,11 @@ Copy its secret into `KEYCLOAK_M2M_CLIENT_SECRET`. Grant the service account:
 - Account Manager `users:read` on `cacic-account-manager-audience` for fresh Keycloak user lookups.
 - Account Manager `totp:validate` on `cacic-account-manager-audience` for kiosk voter authorization. Do not grant `totp:relay`.
 
-In local development, use:
-
-```bash
-EVENT_MANAGER_M2M_AUDIENCE="cacic-event-manager-api"
-ACCOUNT_MANAGER_M2M_AUDIENCE="cacic-account-manager-audience"
-POLL_KIOSK_AUTHORIZATION_TTL_SECONDS="600"
-POLL_KIOSK_ATTEMPT_WINDOW_SECONDS="300"
-POLL_KIOSK_SESSION_ATTEMPT_LIMIT="5"
-POLL_KIOSK_GLOBAL_EMAIL_ATTEMPT_LIMIT="15"
-```
-
 ## Environment
 
-Use `.env.example` as the source of truth for variable names. At minimum configure:
-
-```bash
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/cacic_voto"
-REDIS_URL="redis://localhost:6379/0"
-KEYCLOAK_REALM_URL="https://sso.cacic.com.br/realms/cacic-sso"
-KEYCLOAK_CLIENT_ID="cacic-voto"
-KEYCLOAK_CLIENT_SECRET="..."
-KEYCLOAK_REDIRECT_URI="http://localhost:4200/api/auth/callback"
-KEYCLOAK_POST_LOGIN_REDIRECT_URI="http://localhost:4200"
-KEYCLOAK_POST_LOGOUT_REDIRECT_URI="http://localhost:4200/"
-KEYCLOAK_M2M_CLIENT_ID="cacic-voto-m2m"
-KEYCLOAK_M2M_CLIENT_SECRET="..."
-EVENT_MANAGER_GRPC_URL="localhost:50052"
-EVENT_MANAGER_M2M_AUDIENCE="cacic-event-manager-api"
-ACCOUNT_MANAGER_GRPC_URL="localhost:50053"
-ACCOUNT_MANAGER_M2M_AUDIENCE="cacic-account-manager-audience"
-```
+Use [`.env.example`](../.env.example) for the local database and Redis URLs,
+Keycloak settings, integration endpoints and audiences, and kiosk limits. Set
+the browser and machine-to-machine client secrets for the realm you configured.
 
 Start Postgres and Redis with Docker Compose, then run Prisma migrations only after confirming the target database:
 

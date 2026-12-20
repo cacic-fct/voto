@@ -1,5 +1,6 @@
 import { ForbiddenException } from '@nestjs/common';
 import { PollResultsService } from './poll-results.service';
+import type { PollResultsMetadata } from './poll-records';
 import {
   PollVotingStyle as DbPollVotingStyle,
   PollStatus as DbPollStatus,
@@ -22,7 +23,7 @@ describe('PollResultsService public privacy contracts', () => {
     votingEndsAt: null,
     publishedAt: new Date('2026-08-01T00:00:00.000Z'),
     createdAt: new Date('2026-08-01T00:00:00.000Z'),
-  };
+  } satisfies PollResultsMetadata;
   const user = {
     sub: 'voter-1',
     claims: {},

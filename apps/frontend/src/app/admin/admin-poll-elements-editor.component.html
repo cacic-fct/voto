@@ -5,8 +5,8 @@
       <p>Monte perguntas, textos e seções na ordem em que o eleitor verá.</p>
     </div>
 
-    <button mat-stroked-button type="button" [matMenuTriggerFor]="elementMenu">
-      <mat-icon>add_circle</mat-icon>
+    <button mat-button type="button" [matMenuTriggerFor]="elementMenu">
+      <mat-icon>add</mat-icon>
       Adicionar item
     </button>
     <mat-menu #elementMenu="matMenu">
@@ -135,7 +135,7 @@
                   "
                 />
                 <button
-                  mat-stroked-button
+                  mat-button
                   type="button"
                   [disabled]="saving() || isUploadingImage(element.id)"
                   (click)="elementImageInput.click()"
@@ -502,7 +502,7 @@
                   <div class="surface-heading compact-heading">
                     <h4>Disponibilidade do anfitrião</h4>
                     <button
-                      mat-stroked-button
+                      mat-button
                       type="button"
                       (click)="builder().addSchedulingAvailability(element.id)"
                     >
@@ -601,7 +601,7 @@
                   <div class="surface-heading compact-heading">
                     <h4>Linhas</h4>
                     <button
-                      mat-stroked-button
+                      mat-button
                       type="button"
                       (click)="builder().addGridOption(element.id, 'rows')"
                     >
@@ -661,7 +661,7 @@
                   <div class="surface-heading compact-heading">
                     <h4>Colunas</h4>
                     <button
-                      mat-stroked-button
+                      mat-button
                       type="button"
                       (click)="builder().addGridOption(element.id, 'columns')"
                     >
@@ -730,7 +730,7 @@
               <div class="surface-heading compact-heading">
                 <h4>Opções</h4>
                 <button
-                  mat-stroked-button
+                  mat-button
                   type="button"
                   (click)="builder().addOption(element.id)"
                 >

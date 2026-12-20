@@ -575,6 +575,34 @@ describe('poll vote metadata helpers', () => {
 });
 
 describe('poll vote response-state helpers', () => {
+  it('omits only blank scheduling invitee rows at the submission boundary', () => {
+    const poll = createPoll({ elements: [schedulingElement] });
+
+    expect(
+      buildPollResponseAnswers(poll, {
+        [schedulingElement.id]: {
+          slotId: 'window:09:15',
+          invitees: [
+            { name: '  ', email: ' ' },
+            { name: '', email: 'ana@example.com' },
+            { name: 'Carla', email: '' },
+          ],
+        },
+      }),
+    ).toEqual([
+      {
+        elementId: schedulingElement.id,
+        value: {
+          slotId: 'window:09:15',
+          invitees: [
+            { name: '', email: 'ana@example.com' },
+            { name: 'Carla', email: '' },
+          ],
+        },
+      },
+    ]);
+  });
+
   it('builds response payloads, submit states, and localized messages', () => {
     const poll = createPoll({
       elements: [choiceElement],
@@ -695,6 +723,30 @@ describe('poll vote results-state helpers', () => {
 });
 
 describe('poll vote scheduling helpers', () => {
+  it('preserves sparse draft rows when reading an existing answer', () => {
+    const invitees: Array<{ name: string }> = [];
+    invitees[3] = { name: 'Carla' };
+
+    expect(readSchedulingAnswer({ slotId: 'window:09:15', invitees })).toEqual({
+      slotId: 'window:09:15',
+      invitees: [
+        { name: '', email: '' },
+        { name: '', email: '' },
+        { name: '', email: '' },
+        { name: 'Carla' },
+      ],
+    });
+  });
+
+  it('distinguishes an omitted invitee email from a malformed field', () => {
+    expect(
+      readSchedulingAnswer({
+        slotId: 'window:09:15',
+        invitees: [{ name: 'Ana' }, { name: 'Carla', email: 123 }],
+      }).invitees,
+    ).toEqual([{ name: 'Ana' }, { name: 'Carla', email: '' }]);
+  });
+
   it('builds slot views and reads invitees defensively', () => {
     expect(
       schedulingSlots({ ...schedulingElement, settings: undefined }),
